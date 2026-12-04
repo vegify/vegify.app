@@ -135,8 +135,7 @@ pub fn run() {
                 let tray_icon =
                     tauri::image::Image::from_bytes(include_bytes!("../icons/tray.png"))?;
                 TrayIconBuilder::with_id("main-tray")
-                    .icon(tray_icon)
-                    .icon_as_template(true)
+                    .icon_templated(tray_icon)
                     .tooltip("Vegify")
                     .menu(&menu)
                     .on_menu_event(|app, event| match event.id.as_ref() {
