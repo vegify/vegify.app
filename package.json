@@ -10,9 +10,9 @@
     "db:seed": "pnpm --filter @vegify/db seed"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
+    "@biomejs/biome": "^2.6.9",
     "@tailwindcss/cli": "^4.3.5",
-    "knip": "^6.47.0",
+    "knip": "^6.49.0",
     "turbo": "^2.11.13"
   }
 }
