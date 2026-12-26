@@ -82,10 +82,10 @@ const NUTRIENTS: &[(&str, &str, &str)] = &[
 /// micronutrient is exactly the kind of junk-data drift P2.5's trust layer exists to prevent, and a
 /// missing reading is honest where a wrong one is not.
 fn normalize_unit(fdc: &str) -> String {
-    match fdc.trim().to_uppercase().as_str() {
+    match fdc.trim().replace(['µ', 'μ'], "u").to_uppercase().as_str() {
         "G" | "GRM" => "g".into(),
         "MG" => "mg".into(),
-        "UG" | "MCG" | "µG" => "ug".into(),
+        "UG" | "MCG" => "ug".into(),
         "KCAL" => "kcal".into(),
         "IU" => "IU".into(),
         other => other.to_lowercase(),
@@ -407,6 +407,8 @@ mod tests {
     fn unit_normalization_covers_fdcs_spellings() {
         assert_eq!(normalize_unit("MCG"), "ug");
         assert_eq!(normalize_unit("UG"), "ug");
+        assert_eq!(normalize_unit("µg"), "ug");
+        assert_eq!(normalize_unit("μg"), "ug");
         assert_eq!(normalize_unit("G"), "g");
         assert_eq!(normalize_unit("KCAL"), "kcal");
         assert_eq!(normalize_unit("IU"), "IU");
