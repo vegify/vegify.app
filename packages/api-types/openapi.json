@@ -2973,7 +2973,7 @@
           },
           {
             "in": "query",
-            "name": "cursor_name",
+            "name": "cursorName",
             "schema": {
               "type": "string"
             }
@@ -2986,6 +2986,13 @@
               "maximum": 4294967295,
               "minimum": 0,
               "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "initial",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -3188,7 +3195,7 @@
           },
           {
             "in": "query",
-            "name": "cursor_name",
+            "name": "cursorName",
             "schema": {
               "type": "string"
             }
@@ -3201,6 +3208,13 @@
               "maximum": 4294967295,
               "minimum": 0,
               "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "initial",
+            "schema": {
+              "type": "string"
             }
           }
         ],
